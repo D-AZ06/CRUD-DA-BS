@@ -38,7 +38,6 @@
             this.txtcantidad1 = new System.Windows.Forms.TextBox();
             this.txtprecio1 = new System.Windows.Forms.TextBox();
             this.txtNombre1 = new System.Windows.Forms.TextBox();
-            this.txtId1 = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
@@ -48,12 +47,13 @@
             this.txtcantidad2 = new System.Windows.Forms.TextBox();
             this.txtprecio2 = new System.Windows.Forms.TextBox();
             this.txtnombre2 = new System.Windows.Forms.TextBox();
-            this.txtID2 = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
+            this.cmbIdAgregar = new System.Windows.Forms.ComboBox();
+            this.cmbIdEditar = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -63,7 +63,7 @@
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(214, 38);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.Size = new System.Drawing.Size(693, 220);
@@ -74,7 +74,7 @@
             // 
             this.btnMostrar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMostrar.Location = new System.Drawing.Point(464, 266);
-            this.btnMostrar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMostrar.Margin = new System.Windows.Forms.Padding(4);
             this.btnMostrar.Name = "btnMostrar";
             this.btnMostrar.Size = new System.Drawing.Size(191, 53);
             this.btnMostrar.TabIndex = 1;
@@ -86,7 +86,7 @@
             // 
             this.btnAgregar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAgregar.Location = new System.Drawing.Point(92, 207);
-            this.btnAgregar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAgregar.Margin = new System.Windows.Forms.Padding(4);
             this.btnAgregar.Name = "btnAgregar";
             this.btnAgregar.Size = new System.Drawing.Size(155, 46);
             this.btnAgregar.TabIndex = 10;
@@ -98,7 +98,7 @@
             // 
             this.btnEliminar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEliminar.Location = new System.Drawing.Point(178, 221);
-            this.btnEliminar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnEliminar.Margin = new System.Windows.Forms.Padding(4);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(152, 49);
             this.btnEliminar.TabIndex = 11;
@@ -110,7 +110,7 @@
             // 
             this.btnActualizar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnActualizar.Location = new System.Drawing.Point(30, 221);
-            this.btnActualizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnActualizar.Margin = new System.Windows.Forms.Padding(4);
             this.btnActualizar.Name = "btnActualizar";
             this.btnActualizar.Size = new System.Drawing.Size(140, 47);
             this.btnActualizar.TabIndex = 12;
@@ -120,11 +120,11 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.cmbIdAgregar);
             this.groupBox1.Controls.Add(this.btnLimpiar1);
             this.groupBox1.Controls.Add(this.txtcantidad1);
             this.groupBox1.Controls.Add(this.txtprecio1);
             this.groupBox1.Controls.Add(this.txtNombre1);
-            this.groupBox1.Controls.Add(this.txtId1);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.label7);
@@ -132,9 +132,9 @@
             this.groupBox1.Controls.Add(this.btnAgregar);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(56, 327);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox1.Size = new System.Drawing.Size(457, 279);
             this.groupBox1.TabIndex = 13;
             this.groupBox1.TabStop = false;
@@ -144,7 +144,7 @@
             // 
             this.btnLimpiar1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLimpiar1.Location = new System.Drawing.Point(281, 207);
-            this.btnLimpiar1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLimpiar1.Margin = new System.Windows.Forms.Padding(4);
             this.btnLimpiar1.Name = "btnLimpiar1";
             this.btnLimpiar1.Size = new System.Drawing.Size(139, 46);
             this.btnLimpiar1.TabIndex = 27;
@@ -156,7 +156,7 @@
             // 
             this.txtcantidad1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtcantidad1.Location = new System.Drawing.Point(253, 164);
-            this.txtcantidad1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtcantidad1.Margin = new System.Windows.Forms.Padding(4);
             this.txtcantidad1.Name = "txtcantidad1";
             this.txtcantidad1.Size = new System.Drawing.Size(165, 30);
             this.txtcantidad1.TabIndex = 18;
@@ -166,7 +166,7 @@
             // 
             this.txtprecio1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtprecio1.Location = new System.Drawing.Point(252, 113);
-            this.txtprecio1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtprecio1.Margin = new System.Windows.Forms.Padding(4);
             this.txtprecio1.Name = "txtprecio1";
             this.txtprecio1.Size = new System.Drawing.Size(168, 30);
             this.txtprecio1.TabIndex = 17;
@@ -176,20 +176,11 @@
             // 
             this.txtNombre1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtNombre1.Location = new System.Drawing.Point(252, 68);
-            this.txtNombre1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtNombre1.Margin = new System.Windows.Forms.Padding(4);
             this.txtNombre1.Name = "txtNombre1";
             this.txtNombre1.Size = new System.Drawing.Size(168, 30);
             this.txtNombre1.TabIndex = 16;
-            // 
-            // txtId1
-            // 
-            this.txtId1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtId1.Location = new System.Drawing.Point(252, 27);
-            this.txtId1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.txtId1.Name = "txtId1";
-            this.txtId1.Size = new System.Drawing.Size(167, 30);
-            this.txtId1.TabIndex = 15;
-            this.txtId1.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtId1_KeyPress);
+            this.txtNombre1.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtNombre1_KeyPress);
             // 
             // label5
             // 
@@ -228,7 +219,7 @@
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(108, 35);
+            this.label8.Location = new System.Drawing.Point(108, 33);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(31, 25);
@@ -237,22 +228,22 @@
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.cmbIdEditar);
             this.groupBox2.Controls.Add(this.btnLimpiar2);
             this.groupBox2.Controls.Add(this.txtcantidad2);
             this.groupBox2.Controls.Add(this.txtprecio2);
             this.groupBox2.Controls.Add(this.btnEliminar);
             this.groupBox2.Controls.Add(this.btnActualizar);
             this.groupBox2.Controls.Add(this.txtnombre2);
-            this.groupBox2.Controls.Add(this.txtID2);
             this.groupBox2.Controls.Add(this.label1);
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label4);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(559, 338);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4);
             this.groupBox2.Size = new System.Drawing.Size(495, 280);
             this.groupBox2.TabIndex = 14;
             this.groupBox2.TabStop = false;
@@ -262,7 +253,7 @@
             // 
             this.btnLimpiar2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLimpiar2.Location = new System.Drawing.Point(338, 220);
-            this.btnLimpiar2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLimpiar2.Margin = new System.Windows.Forms.Padding(4);
             this.btnLimpiar2.Name = "btnLimpiar2";
             this.btnLimpiar2.Size = new System.Drawing.Size(139, 48);
             this.btnLimpiar2.TabIndex = 28;
@@ -274,7 +265,7 @@
             // 
             this.txtcantidad2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtcantidad2.Location = new System.Drawing.Point(270, 164);
-            this.txtcantidad2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtcantidad2.Margin = new System.Windows.Forms.Padding(4);
             this.txtcantidad2.Name = "txtcantidad2";
             this.txtcantidad2.Size = new System.Drawing.Size(165, 30);
             this.txtcantidad2.TabIndex = 26;
@@ -284,7 +275,7 @@
             // 
             this.txtprecio2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtprecio2.Location = new System.Drawing.Point(268, 119);
-            this.txtprecio2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtprecio2.Margin = new System.Windows.Forms.Padding(4);
             this.txtprecio2.Name = "txtprecio2";
             this.txtprecio2.Size = new System.Drawing.Size(168, 30);
             this.txtprecio2.TabIndex = 25;
@@ -294,20 +285,10 @@
             // 
             this.txtnombre2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtnombre2.Location = new System.Drawing.Point(268, 78);
-            this.txtnombre2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtnombre2.Margin = new System.Windows.Forms.Padding(4);
             this.txtnombre2.Name = "txtnombre2";
             this.txtnombre2.Size = new System.Drawing.Size(168, 30);
             this.txtnombre2.TabIndex = 24;
-            // 
-            // txtID2
-            // 
-            this.txtID2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtID2.Location = new System.Drawing.Point(271, 32);
-            this.txtID2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.txtID2.Name = "txtID2";
-            this.txtID2.Size = new System.Drawing.Size(167, 30);
-            this.txtID2.TabIndex = 23;
-            this.txtID2.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtID2_KeyPress);
             // 
             // label1
             // 
@@ -364,6 +345,24 @@
             this.label9.TabIndex = 15;
             this.label9.Text = "Gestión de productos";
             // 
+            // cmbIdAgregar
+            // 
+            this.cmbIdAgregar.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbIdAgregar.FormattingEnabled = true;
+            this.cmbIdAgregar.Location = new System.Drawing.Point(252, 27);
+            this.cmbIdAgregar.Name = "cmbIdAgregar";
+            this.cmbIdAgregar.Size = new System.Drawing.Size(166, 33);
+            this.cmbIdAgregar.TabIndex = 16;
+            // 
+            // cmbIdEditar
+            // 
+            this.cmbIdEditar.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbIdEditar.FormattingEnabled = true;
+            this.cmbIdEditar.Location = new System.Drawing.Point(269, 37);
+            this.cmbIdEditar.Name = "cmbIdEditar";
+            this.cmbIdEditar.Size = new System.Drawing.Size(165, 33);
+            this.cmbIdEditar.TabIndex = 29;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -375,7 +374,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.btnMostrar);
             this.Controls.Add(this.dataGridView1);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
@@ -399,7 +398,6 @@
         private System.Windows.Forms.TextBox txtcantidad1;
         private System.Windows.Forms.TextBox txtprecio1;
         private System.Windows.Forms.TextBox txtNombre1;
-        private System.Windows.Forms.TextBox txtId1;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
@@ -408,7 +406,6 @@
         private System.Windows.Forms.TextBox txtcantidad2;
         private System.Windows.Forms.TextBox txtprecio2;
         private System.Windows.Forms.TextBox txtnombre2;
-        private System.Windows.Forms.TextBox txtID2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
@@ -416,6 +413,8 @@
         private System.Windows.Forms.Button btnLimpiar1;
         private System.Windows.Forms.Button btnLimpiar2;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.ComboBox cmbIdAgregar;
+        private System.Windows.Forms.ComboBox cmbIdEditar;
     }
 }
 

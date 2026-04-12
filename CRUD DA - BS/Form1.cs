@@ -18,6 +18,7 @@ namespace CRUD_DA___BS
         public Form1()
         {
             InitializeComponent();
+            CargarCombos();
         }
 
         public void soloNumeros(KeyPressEventArgs e)
@@ -31,32 +32,70 @@ namespace CRUD_DA___BS
             }
         }
 
+        public void soloLetras(KeyPressEventArgs e)
+        {
+            // char.IsLetter verifica si es una letra
+            // char.IsControl verifica si es una tecla de control (como borrar)
+            if (!char.IsLetter(e.KeyChar) && !char.IsControl(e.KeyChar))
+            {
+                MessageBox.Show("Caracter invalido, ingrese solo letras");
+                e.Handled = true; // "Ataja" el evento y no deja pasar el carácter
+            }
+        }
+
         private void btnAgregar_Click(object sender, EventArgs e)
         {
-            Productos productos = new Productos();
-
-            productos.Id = int.Parse(txtId1.Text);
-            productos.Nombre = txtNombre1.Text;
-            productos.Precio = float.Parse(txtprecio1.Text);
-            productos.Cantidad = int.Parse(txtcantidad1.Text);
-
-            if ((productos.Precio == 0) || (productos.Cantidad == 0) || (txtNombre1.Text == "") || (txtId1.Text == ""))
+            if (string.IsNullOrWhiteSpace(txtNombre1.Text) ||
+                string.IsNullOrWhiteSpace(txtprecio1.Text) ||
+                string.IsNullOrWhiteSpace(txtcantidad1.Text))
             {
-                MessageBox.Show("Los datos ingresados son nulos o están vacios, por favor corregir");
+                MessageBox.Show("Campos vacíos, por favor completar", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            else
-            {
-                Carrito.Add(productos);
 
-                MessageBox.Show("Producto agregado al carrito con exito");
-                dataGridView1.DataSource = null;
-                dataGridView1.DataSource = Carrito;
+            if (!float.TryParse(txtprecio1.Text, out float precio) ||
+                !int.TryParse(txtcantidad1.Text, out int cantidad))
+            {
+                MessageBox.Show("Datos inválidos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
+
+            if (precio == 0 || cantidad == 0)
+            {
+                MessageBox.Show("Precio o cantidad no pueden ser 0", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int id = int.Parse(cmbIdAgregar.SelectedItem.ToString());
+
+            Productos productos = new Productos()
+            {
+                Id = id,
+                Nombre = txtNombre1.Text,
+                Precio = precio,
+                Cantidad = cantidad
+            };
+
+            Carrito.Add(productos);
+
+            MessageBox.Show("Producto agregado con éxito", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            dataGridView1.DataSource = null;
+            dataGridView1.DataSource = Carrito;
+
+            CargarCombos();
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
         {
-            int id = int.Parse(txtID2.Text);
+
+            if (cmbIdEditar.SelectedItem == null)
+            {
+                MessageBox.Show("Seleccione un ID");
+                return;
+            }
+
+            int id = int.Parse(cmbIdEditar.SelectedItem.ToString());
 
             for (int i = 0; i < Carrito.Count; i++)
             {
@@ -69,24 +108,39 @@ namespace CRUD_DA___BS
 
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = Carrito;
+            CargarCombos();
         }
 
         private void btnActualizar_Click(object sender, EventArgs e)
         {
-            int id = int.Parse(txtID2.Text);
+            if (cmbIdEditar.SelectedItem == null)
+            {
+                MessageBox.Show("Seleccione un ID");
+                return;
+            }
+
+            int id = int.Parse(cmbIdEditar.SelectedItem.ToString());
+
+            if (!float.TryParse(txtprecio2.Text, out float precio) ||
+                !int.TryParse(txtcantidad2.Text, out int cantidad))
+            {
+                MessageBox.Show("Datos inválidos");
+                return;
+            }
 
             foreach (var item in Carrito)
             {
                 if (item.Id == id)
                 {
                     item.Nombre = txtnombre2.Text;
-                    item.Precio = float.Parse(txtprecio2.Text);
-                    item.Cantidad = int.Parse(txtcantidad2.Text);
+                    item.Precio = precio;
+                    item.Cantidad = cantidad;
                 }
             }
 
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = Carrito;
+
         }
 
         private void btnMostrar_Click(object sender, EventArgs e)
@@ -101,10 +155,11 @@ namespace CRUD_DA___BS
             {
                 DataGridViewRow fila = dataGridView1.Rows[e.RowIndex];
 
-                txtID2.Text = fila.Cells["Id"].Value.ToString();
-                txtnombre2.Text = fila.Cells["Nombre"].Value.ToString();
-                txtprecio2.Text = fila.Cells["Precio"].Value.ToString();
-                txtcantidad2.Text = fila.Cells["Cantidad"].Value.ToString();
+                cmbIdEditar.SelectedItem = fila.Cells[0].Value.ToString();
+
+                txtnombre2.Text = fila.Cells[1].Value.ToString();
+                txtprecio2.Text = fila.Cells[2].Value.ToString();
+                txtcantidad2.Text = fila.Cells[3].Value.ToString();
             }
         }
 
@@ -141,7 +196,7 @@ namespace CRUD_DA___BS
 
         private void btnLimpiar1_Click(object sender, EventArgs e)
         {
-            txtId1.Text = "";
+            cmbIdAgregar.SelectedItem = null;
             txtNombre1.Text = "";
             txtprecio1.Text = "";
             txtcantidad1.Text = "";
@@ -150,12 +205,50 @@ namespace CRUD_DA___BS
 
         private void btnLimpiar2_Click(object sender, EventArgs e)
         {
-            txtID2.Text = "";
+            cmbIdEditar.SelectedItem = null;
             txtnombre2.Text = "";
             txtprecio2.Text = "";
             txtcantidad2.Text = "";
         }
 
+        private void txtNombre1_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            soloLetras(e);
+        }
+
        
+
+        private void CargarCombos()
+        {
+            // =========================
+            // COMBO AGREGAR (IDs nuevos)
+            // =========================
+            cmbIdAgregar.Items.Clear();
+
+            int siguienteId = Carrito.Count > 0 ? Carrito.Max(p => p.Id) + 1 : 1;
+
+            for (int i = siguienteId; i < siguienteId + 10; i++)
+            {
+                cmbIdAgregar.Items.Add(i);
+            }
+
+            if (cmbIdAgregar.Items.Count > 0)
+                cmbIdAgregar.SelectedIndex = 0;
+
+
+            // =========================
+            // COMBO EDITAR / ELIMINAR (IDs existentes)
+            // =========================
+            cmbIdEditar.Items.Clear();
+
+            foreach (var item in Carrito)
+            {
+                cmbIdEditar.Items.Add(item.Id);
+            }
+
+            if (cmbIdEditar.Items.Count > 0)
+                cmbIdEditar.SelectedIndex = 0;
+        }
     }
+
 }
